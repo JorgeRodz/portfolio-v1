@@ -83,7 +83,7 @@ h6 {
   overflow-y: auto;
 }
 #header .flex-column {
-  height: 100% !important;
+  min-height: 100%;
 }
 #header .profile {
   display: flex;
@@ -96,7 +96,7 @@ h6 {
   width: 120px;
   border: 8px solid #2c2f3f;
 }
-#header .profile h1 {
+#header .profile .profile-name {
   font-size: 24px;
   margin: 0;
   padding: 0;
@@ -105,8 +105,8 @@ h6 {
   text-align-last: center;
   font-family: "Poppins", sans-serif;
 }
-#header .profile h1 a,
-#header .profile h1 a:hover {
+#header .profile .profile-name a,
+#header .profile .profile-name a:hover {
   color: #fff;
   text-decoration: none;
 }
@@ -152,7 +152,7 @@ h6 {
 --------------------------------------------------------------*/
 /* Desktop Navigation */
 .nav-menu {
-  padding: 30px 0 0 0;
+  padding: 20px 0;
   margin-bottom: auto;
 }
 .nav-menu * {
@@ -169,7 +169,7 @@ h6 {
   display: flex;
   align-items: center;
   color: #a8a9b4;
-  padding: 12px 15px;
+  padding: 10px 15px;
   margin-bottom: 8px;
   transition: 0.3s;
   font-size: 15px;
@@ -203,7 +203,7 @@ h6 {
   border: 0;
   font-size: 24px;
   transition: all 0.4s;
-  outline: none !important;
+  outline-offset: 4px;
   background-color: #149ddd;
   color: #fff;
   width: 40px;
@@ -228,7 +228,9 @@ h6 {
 --------------------------------------------------------------*/
 #hero {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
   background-image: linear-gradient(
       to bottom,
       rgb(4 11 20 / 62%),
@@ -251,7 +253,7 @@ h6 {
 #hero .hero-container {
   position: relative;
   z-index: 2;
-  min-width: 300px;
+  width: min(85%, 710px);
 }
 #hero h1 {
   margin: 0 0 10px 0;
@@ -262,11 +264,11 @@ h6 {
 }
 #hero p {
   color: #fff;
-  margin-bottom: 50px;
+  margin-bottom: 22px;
   font-size: 26px;
   font-family: "Poppins", sans-serif;
 }
-#hero p span {
+#hero .typed {
   color: #fff;
   padding-bottom: 4px;
   letter-spacing: 1px;
@@ -374,15 +376,14 @@ section {
   position: relative;
 }
 .resume .resume-item h4 {
-  line-height: 18px;
+  line-height: 1.3;
   font-size: 18px;
   font-weight: 600;
-  text-transform: uppercase;
   font-family: "Poppins", sans-serif;
   color: #050d18;
   margin-bottom: 10px;
 }
-.resume .resume-item h5 {
+.resume .resume-item .period {
   font-size: 16px;
   background: #e4edf9;
   padding: 5px 15px;
@@ -420,6 +421,7 @@ section {
 .portfolio #portfolio-filters {
   padding: 0;
   margin: 0 auto 35px auto;
+  width: fit-content;
   list-style: none;
   text-align: center;
   background: #fff;
@@ -427,8 +429,10 @@ section {
   padding: 2px 15px;
   border: 1px solid #149ddd;
 }
-.portfolio #portfolio-filters li {
+.portfolio #portfolio-filters button {
   cursor: pointer;
+  background: transparent;
+  border: none;
   display: inline-block;
   padding: 10px 15px 8px 15px;
   font-size: 14px;
@@ -439,11 +443,11 @@ section {
   margin-bottom: 5px;
   transition: all 0.3s ease-in-out;
 }
-.portfolio #portfolio-filters li:hover,
-.portfolio #portfolio-filters li.filter-active {
-  color: #149ddd;
+.portfolio #portfolio-filters button:hover,
+.portfolio #portfolio-filters button.filter-active {
+  color: #006c9f;
 }
-.portfolio #portfolio-filters li:last-child {
+.portfolio #portfolio-filters button:last-child {
   margin-right: 0;
 }
 .portfolio .portfolio-wrap {
@@ -496,6 +500,7 @@ section {
   bottom: 0;
   opacity: 1;
 }
+.portfolio .portfolio-wrap:focus-within .portfolio-links,
 .portfolio .portfolio-wrap:hover .portfolio-links {
   opacity: 1;
   bottom: 0;
@@ -510,7 +515,7 @@ section {
 }
 @media (min-width: 1400px) {
   #main__portfolio__details {
-    height: 100%;
+    min-height: calc(100vh - 50px);
   }
 }
 
@@ -554,7 +559,7 @@ section {
 }
 .portfolio-details .portfolio-info {
   padding: 30px;
-  height: 89%;
+  height: auto;
   padding-bottom: 0;
 }
 .portfolio-details .portfolio-info h3 {
@@ -640,7 +645,7 @@ section {
   padding: 20px 0;
   background: #f9f9f9;
 }
-.breadcrumbs h2 {
+.breadcrumbs h1 {
   font-size: 26px;
   font-weight: 300;
 }
@@ -699,7 +704,7 @@ section {
   #footer {
     position: static;
     width: auto;
-    padding-right: 20px 15px;
+    padding-right: 15px;
   }
 }
 /*--------------------------------------------------------------
@@ -729,11 +734,107 @@ section {
 }
 @media (max-width: 1199px) {
   #footer_portfolio_details {
-    padding-right: 20px 15px;
+    padding-right: 15px;
   }
 }
 @media (max-width: 900px) {
   #footer_portfolio_details {
-    padding-right: 20px 15px;
+    padding-right: 15px;
   }
+}
+
+/* Professional profile and work examples */
+.skip {
+  position: fixed;
+  z-index: 10000;
+  background: white;
+  padding: 12px;
+  left: 16px;
+  top: 16px;
+}
+:focus-visible { outline: 3px solid #149ddd; outline-offset: 4px; }
+section:focus, #main:focus { outline: none; }
+#main .container { padding-inline: clamp(22px, 5vw, 78px); max-width: 1260px; }
+#main p, #main li { line-height: 1.65; }
+#main > section:nth-child(even) { background-color: #fff; }
+#hero .availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e4f4ff;
+  margin-bottom: 20px;
+}
+.availability::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6be1ac;
+}
+#hero h1 { font-size: clamp(32px, 7vw, 64px); line-height: 1.1; }
+#hero .role { font-size: clamp(17px, 4.6vw, 26px); min-height: 1.6em; }
+#hero .intro {
+  color: #ebf1f6;
+  font: 400 clamp(17px, 2vw, 21px)/1.55 "Open Sans", sans-serif;
+  max-width: 530px;
+  margin-bottom: 30px;
+}
+.cta {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: #076fa3;
+  border: 1px solid transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 5px;
+}
+.cta.secondary { border-color: #acbdcc; background: #040b1444; }
+.cta:hover, .cta:focus-visible { background: white; color: #173b6c; }
+.cta i { font-size: 19px; }
+.stack { color: #006894; font-size: 14px; font-weight: 700; }
+article h3, .gallery-title {
+  color: #173b6c;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 8px 0 16px;
+}
+article p:last-child { margin-bottom: 0; }
+article small { color: #4a5f70; }
+.gallery-title { text-align: center; }
+.project-link, .portfolio-item h4 a, #main__portfolio__details a { color: #006994; }
+.project-link, #contact a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.portfolio .portfolio-item h4 { font-size: 17px; font-weight: 600; margin: 12px 0 0; }
+.portfolio-item h4 a:hover { text-decoration: underline; }
+.portfolio .portfolio-wrap img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+.portfolio .portfolio-wrap { border-radius: 5px; }
+.portfolio-info a { overflow-wrap: anywhere; }
+#main > #contact { background: #071425; color: #f4f6fd; }
+#contact .section-title { padding-bottom: 0; }
+#contact h2 { color: #fff; }
+#contact p { max-width: 62ch; }
+#contact a { color: #84d6ff; }
+@media (min-width: 1200px) {
+  #hero { margin-left: 300px; width: calc(100% - 300px); }
+}
+@media (max-width: 575px) {
+  section { padding: 40px 0; }
+  #hero .availability { font-size: 13px; }
+  .cta { padding: 11px 14px; font-size: 14px; }
+  .portfolio #portfolio-filters { border-radius: 14px; padding: 4px; }
+  .portfolio #portfolio-filters button { padding: 9px; font-size: 13px; }
+  .about img { max-width: 210px; }
+  .section-title h2 { font-size: 28px; }
+  .services .description, .services .title { margin-left: 68px; }
+}
+@media (hover: none) {
+  .portfolio .portfolio-wrap .portfolio-links { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }

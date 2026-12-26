@@ -1,75 +1,25 @@
-# Portfolio v2 🌐
+# Jorge Rodriguez · Software Engineer
 
-This repository contains the source code for my personal portfolio website, built to showcase my **skills, projects, and professional experience** as a **Rails Fullstack Developer**.
+My [portfolio](https://jarf-portfolio.netlify.app/) covers my work with Ruby on Rails, PostgreSQL and React. It includes two examples from production, my experience at MagmaLabs, and a separate gallery of training and personal projects.
 
-🔗 **Live Demo:** [Portfolio Website](https://jorgerodz.github.io/portfolio-v1)
-📂 **Repository:** [portfolio-v1](https://github.com/JorgeRodz/portfolio-v1)
+## Local preview
 
----
+Open `index.html` in a browser or serve the repository root with Python 3.
 
-## 🚀 Features
-
-* Responsive design using **Bootstrap**
-* Animated sections with **AOS (Animate on Scroll)**
-* Portfolio filter and lightbox functionality
-* Resume section with education and professional experience
-* Skills and technologies breakdown
-* Contact and social links integration
-* Blog section (under construction 🚧)
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** HTML5, CSS3, JavaScript
-* **Frameworks / Libraries:** Bootstrap, AOS, Swiper, Typed.js
-* **Icons:** Bootstrap Icons, Boxicons
-* **Deployment:** GitHub Pages
-
----
-
-## 📂 Project Structure
-
-```
-portfolio-v1/
-│── assets/
-│   ├── css/          # Styles
-│   ├── img/          # Images
-│   ├── js/           # Main JS logic
-│   ├── vendor/       # Vendor libraries
-│── index.html        # Main HTML file
-│── README.md         # Project documentation
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
----
+Visit [localhost on port 8000](http://127.0.0.1:8000/). No build step is required.
 
-## ⚡ Feel free to use this template
+## Editing the site
 
-You can fork this repository and customize it to create your own portfolio website. Make sure to update the content, images, and links to reflect your personal information and projects.
+- `index.html` contains the profile, selected work, timeline, skills, gallery and contact links.
+- The other HTML files at the repository root contain the six individual project pages.
+- `assets/css/style.css` controls the layout and responsive styles.
+- `assets/js/main.js` handles navigation, filters, image previews and animation preferences.
+- `assets/img/` contains portraits and project screenshots. Local third-party libraries are in `assets/vendor/`.
 
+The site uses the [iPortfolio template by BootstrapMade](https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/). See `Readme.txt` for template and licensing details.
 
-Clone the repository:
-
-```bash
-git clone https://github.com/JorgeRodz/portfolio-v1.git
-```
-
-Open `index.html` in your browser or use a live server extension in your IDE.
-
----
-
-## 📌 Roadmap
-
-* [x] Add Resume and Skills sections
-* [x] Integrate Portfolio with filters and lightbox
-* [ ] Complete Blog section with posts
-
----
-
-## 📬 Contact
-
-👤 **Jorge Rodriguez**
-
-* LinkedIn: [linkedin.com/in/jorge-rodz](https://www.linkedin.com/in/jorge-rodz/)
-* GitHub: [JorgeRodz](https://github.com/JorgeRodz)
-* Email: [jarf4321@gmail.com](mailto:jarf4321@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/jorge-rodz/) · [GitHub](https://github.com/JorgeRodz) · [Email](mailto:jarf4321@gmail.com)

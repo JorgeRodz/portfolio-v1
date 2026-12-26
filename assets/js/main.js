@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-year]").forEach((year) => {
+    year.textContent = new Date().getFullYear();
+  });
+
   /**
    * Easy selector helper function
    */
@@ -39,7 +44,8 @@
    */
   let navbarlinks = select("#navbar .scrollto", true);
   const navbarlinksActive = () => {
-    let position = window.scrollY + 200;
+    const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    const position = atEnd ? document.documentElement.scrollHeight - 1 : window.scrollY + 150;
     navbarlinks.forEach((navbarlink) => {
       if (!navbarlink.hash) return;
       let section = select(navbarlink.hash);
@@ -64,7 +70,7 @@
     let elementPos = select(el).offsetTop;
     window.scrollTo({
       top: elementPos,
-      behavior: "smooth",
+      behavior: reduceMotion ? "instant" : "smooth",
     });
   };
 
@@ -87,51 +93,55 @@
   /**
    * Mobile nav toggle
    */
-  on("click", ".mobile-nav-toggle", function (e) {
-    select("body").classList.toggle("mobile-nav-active");
-    this.classList.toggle("bi-list");
-    this.classList.toggle("bi-x");
-  });
+  const toggle = select(".mobile-nav-toggle");
+  const header = select("#header");
+  const mobile = window.matchMedia("(max-width: 1199px)");
+  function setMenu(open) {
+    document.body.classList.toggle("mobile-nav-active", open);
+    toggle.classList.toggle("bi-list", !open);
+    toggle.classList.toggle("bi-x", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    header.inert = mobile.matches && !open;
+  }
 
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on(
-    "click",
-    ".scrollto",
-    function (e) {
-      if (select(this.hash)) {
-        e.preventDefault();
-
-        let body = select("body");
-        if (body.classList.contains("mobile-nav-active")) {
-          body.classList.remove("mobile-nav-active");
-          let navbarToggle = select(".mobile-nav-toggle");
-          navbarToggle.classList.toggle("bi-list");
-          navbarToggle.classList.toggle("bi-x");
-        }
-        scrollto(this.hash);
+  if (toggle) {
+    setMenu(false);
+    mobile.addEventListener("change", () => setMenu(false));
+    toggle.addEventListener("click", () => {
+      const open = !document.body.classList.contains("mobile-nav-active");
+      setMenu(open);
+      if (open) header.querySelector("a").focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("mobile-nav-active")) {
+        setMenu(false);
+        toggle.focus();
       }
-    },
-    true
-  );
+    });
+  }
 
-  /**
-   * Scroll with offset on page load with hash links in the url
-   */
+  on("click", ".scrollto", function (event) {
+    const destination = document.getElementById(this.hash.slice(1));
+    if (!destination) return;
+    event.preventDefault();
+    if (toggle) setMenu(false);
+    if (location.protocol !== "file:") history.replaceState(null, "", this.hash);
+    destination.setAttribute("tabindex", "-1");
+    destination.focus({ preventScroll: true });
+    scrollto(this.hash);
+  }, true);
+
   window.addEventListener("load", () => {
-    if (window.location.hash) {
-      if (select(window.location.hash)) {
-        scrollto(window.location.hash);
-      }
-    }
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   });
 
   /**
    * Hero type effect
    */
   const typed = select(".typed");
-  if (typed) {
+  if (typed && !reduceMotion) {
+    typed.textContent = "";
     let typed_strings = typed.getAttribute("data-typed-items");
     typed_strings = typed_strings.split(",");
     new Typed(".typed", {
@@ -144,49 +154,33 @@
   }
 
   /**
-   * Skills animation
-   */
-  let skilsContent = select(".skills-content");
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: "80%",
-      handler: function (direction) {
-        let progress = select(".progress .progress-bar", true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute("aria-valuenow") + "%";
-        });
-      },
-    });
-  }
-
-  /**
-   * Porfolio isotope and filter
+   * Portfolio isotope and filter
    */
   window.addEventListener("load", () => {
     let portfolioContainer = select(".portfolio-container");
     if (portfolioContainer) {
       let portfolioIsotope = new Isotope(portfolioContainer, {
         itemSelector: ".portfolio-item",
+        transitionDuration: reduceMotion ? 0 : "0.35s",
       });
 
-      let portfolioFilters = select("#portfolio-filters li", true);
+      portfolioIsotope.on("arrangeComplete", () => AOS.refresh());
+      const portfolioFilters = select("#portfolio-filters button", true);
 
       on(
         "click",
-        "#portfolio-filters li",
+        "#portfolio-filters button",
         function (e) {
           e.preventDefault();
           portfolioFilters.forEach(function (el) {
             el.classList.remove("filter-active");
+            el.setAttribute("aria-pressed", "false");
           });
           this.classList.add("filter-active");
+          this.setAttribute("aria-pressed", "true");
 
           portfolioIsotope.arrange({
             filter: this.getAttribute("data-filter"),
-          });
-          portfolioIsotope.on("arrangeComplete", function () {
-            AOS.refresh();
           });
         },
         true
@@ -207,7 +201,7 @@
   new Swiper(".portfolio-details-slider", {
     speed: 400,
     loop: true,
-    autoplay: {
+    autoplay: reduceMotion ? false : {
       delay: 5000,
       disableOnInteraction: false,
     },
@@ -215,35 +209,6 @@
       el: ".swiper-pagination",
       type: "bullets",
       clickable: true,
-    },
-  });
-
-  /**
-   * Testimonials slider
-   */
-  new Swiper(".testimonials-slider", {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    slidesPerView: "auto",
-    pagination: {
-      el: ".swiper-pagination",
-      type: "bullets",
-      clickable: true,
-    },
-    breakpoints: {
-      320: {
-        slidesPerView: 1,
-        spaceBetween: 20,
-      },
-
-      1200: {
-        slidesPerView: 3,
-        spaceBetween: 20,
-      },
     },
   });
 
@@ -252,11 +217,11 @@
    */
   window.addEventListener("load", () => {
     AOS.init({
-      duration: 1000,
+      disable: reduceMotion,
+      duration: 650,
       easing: "ease-in-out",
       once: true,
       mirror: false,
     });
   });
 })();
-

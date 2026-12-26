@@ -22,4 +22,4 @@ Visit [localhost on port 8000](http://127.0.0.1:8000/). No build step is require
 
 The site uses the [iPortfolio template by BootstrapMade](https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/). See `Readme.txt` for template and licensing details.
 
-[LinkedIn](https://www.linkedin.com/in/jorge-rodz/) · [GitHub](https://github.com/JorgeRodz) · [Email](mailto:jarf4321@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/jorge-rodz/) · [GitHub](https://github.com/JorgeRodz)
